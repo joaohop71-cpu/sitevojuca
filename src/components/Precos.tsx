@@ -149,7 +149,7 @@ export default function Precos() {
                         {frete > 0 ? "Total com entrega" : "Total"}
                       </dt>
                       <dd className="ficha num m-0 text-[14px] text-[#6f5b44]">
-                        {pacotes} {pacotes === 1 ? "pacote" : "pacotes"} ·{" "}
+                        {pacotes} {pacotes === 1 ? "item" : "itens"} ·{" "}
                         {quilos.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} kg
                       </dd>
                     </div>
