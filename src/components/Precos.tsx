@@ -176,9 +176,7 @@ export default function Precos() {
             )}
 
             <p className="ficha mt-4 text-[14px] leading-relaxed text-[#6f5b44]">
-              A entrega por motoboy é na Grande Florianópolis; para outros lugares, o
-              envio a gente combina na conversa. O pagamento é em {PAGAMENTO.frase}.
-              Para revenda e volume maior, o preço muda; pergunte.
+              Pagamento em {PAGAMENTO.frase}. Para revenda e volume maior, pergunte.
             </p>
 
             {/* As duas formas de pagar que se reconhecem pelo selo: o Pix e o

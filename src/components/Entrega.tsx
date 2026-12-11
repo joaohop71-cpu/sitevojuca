@@ -104,21 +104,27 @@ export default function Entrega() {
                 : null}
       </p>
 
-      {/* a tabela inteira, à vista: o preço da entrega não é surpresa de
-          ninguém, nem de quem ainda não digitou o CEP */}
-      <ul className="ent-tabela" aria-label="Preço da entrega por distância">
-        {FAIXAS.map((f, i) => (
-          <li key={f.ate}>
-            <span>{i === 0 ? `até ${km(f.ate)} km` : `${km(FAIXAS[i - 1].ate)} a ${km(f.ate)} km`}</span>
-            <b className="num">{brl(f.valor)}</b>
+      {/* os valores por distância e como se mede ficam recolhidos: quem quer
+          saber abre, e o carrinho não vira uma tabela */}
+      <details className="ent-mais">
+        <summary>Valores por distância</summary>
+        <ul className="ent-tabela" aria-label="Preço da entrega por distância">
+          {FAIXAS.map((f, i) => (
+            <li key={f.ate}>
+              <span>{i === 0 ? `até ${km(f.ate)} km` : `${km(FAIXAS[i - 1].ate)} a ${km(f.ate)} km`}</span>
+              <b className="num">{brl(f.valor)}</b>
+            </li>
+          ))}
+          <li>
+            <span>acima de {km(FAIXAS[FAIXAS.length - 1].ate)} km</span>
+            <b>sob consulta</b>
           </li>
-        ))}
-        <li>
-          <span>acima de {km(FAIXAS[FAIXAS.length - 1].ate)} km</span>
-          <b>sob consulta</b>
-        </li>
-      </ul>
-      <p className="ent-como">Distância em linha reta do Centro de Florianópolis, de onde o pedido sai.</p>
+        </ul>
+        <p className="ent-como">
+          Distância em linha reta do Centro de Florianópolis, de onde o pedido sai. Para
+          fora da Grande Florianópolis, o envio a gente combina na conversa.
+        </p>
+      </details>
     </div>
   );
 }

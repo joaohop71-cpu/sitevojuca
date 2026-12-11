@@ -187,7 +187,7 @@ export default function Contato() {
           </figure>
 
           <div className="convite">
-            <img className="convite-selo" src="/selo-vojuca.webp" alt="" width={600} height={600} loading="lazy" decoding="async" />
+            <img className="convite-selo" src="/selo-vojuca-circulo.webp" alt="" width={429} height={428} loading="lazy" decoding="async" />
             <h3 className="text-[clamp(21px,2.6vw,26px)] leading-tight">Venha nos conhecer!</h3>
             <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#5c4635]">
               A visita é combinada antes, para eu conseguir receber e mostrar a

@@ -509,23 +509,6 @@ function Gaveta({
   );
 }
 
-/**
- * O que acabou, dito pelos dados e não à mão.
- *
- * Quando as duas moagens de um café acabam, ele entra uma vez só, pelo nome:
- * "Café Vô Juca em grão e Café Vô Juca moído" é a mesma notícia dita duas
- * vezes. E a lista se fecha com "e", como se escreve em português, não com o
- * "e" entre todos os itens.
- */
-const SEM_ESTOQUE = CAFES.filter((c) => c.esgotado?.length).map((c) =>
-  esgotadoDeVez(c)
-    ? nomeCheio(c)
-    : `${nomeCheio(c)} ${c.esgotado![0] === "grao" ? "em grão" : "moído"}`
-);
-
-const emLista = (xs: string[]) =>
-  xs.length < 2 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} e ${xs[xs.length - 1]}`;
-
 export default function Cafes() {
   /* a gaveta já abre no primeiro café, mas nenhum pacote sai da fileira até
      a pessoa escolher: a prateleira começa simétrica */
@@ -609,15 +592,6 @@ export default function Cafes() {
           nos Heranças, até acabar · já aplicado abaixo
         </span>
       </div>
-
-      {/* o aviso de estoque sai da própria lista de cafés; sem nada esgotado,
-          a linha não existe */}
-      {SEM_ESTOQUE.length > 0 && (
-        <p className="ficha reveal mt-4 text-center text-[14.5px] leading-relaxed text-[#6b4526]">
-          Sem estoque no momento: {emLista(SEM_ESTOQUE)}. {SEM_ESTOQUE.length > 1 ? "Voltam" : "Volta"}{" "}
-          assim que sair o próximo lote; o resto está disponível.
-        </p>
-      )}
 
       {/* ————— a prateleira ————— */}
       <div ref={estante} className="vt-estante">
