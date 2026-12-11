@@ -61,3 +61,10 @@ Se o site não conseguir falar com a planilha — internet ruim, script fora do 
 variável não configurada — **o pedido não se perde**: ele continua escrito na
 mensagem do WhatsApp, que é o que de fato chega até você. O pior caso é digitar
 à mão, que é exatamente como funciona hoje.
+
+## Planilha de planejamento (`planejamento.xlsx`)
+
+Custos e preço ideal de cada café: saca, rateio por linha, embalagens, porção de 20 g e
+investimentos. É o "como deveria ser"; a planilha de controle no Google é o "o que aconteceu".
+A fonte é este arquivo no projeto: as mudanças são feitas aqui pelo Claude Code. Quando um custo
+muda, o custo por kg do lote correspondente também é atualizado na aba Produtos do controle.
