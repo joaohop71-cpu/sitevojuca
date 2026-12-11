@@ -211,7 +211,7 @@ function LinhaPreco({ cafe, m, qtd }: { cafe: Cafe; m: Moagem; qtd: number }) {
         >
           {brl(comDesconto(valor, pct))}
           {/* o quilo ao lado: os pacotes têm 300 g e 500 g, e é assim que se compara */}
-          <span className="ficha ml-2 whitespace-nowrap text-[13px] font-normal tracking-normal text-[#6f5b44]">
+          <span className="ficha mt-1.5 block whitespace-nowrap text-[13px] min-[900px]:ml-2 min-[900px]:mt-0 min-[900px]:inline-block font-normal tracking-normal text-[#6f5b44]">
             {porQuilo(comDesconto(valor, pct), cafe.gramas)}/kg
           </span>
         </div>
@@ -288,6 +288,8 @@ function Gaveta({
   indice,
   aoIr,
   aoIrPara,
+  detalhes,
+  aoDetalhes,
 }: {
   cafe: Cafe;
   anterior: Cafe;
@@ -295,6 +297,9 @@ function Gaveta({
   indice: number;
   aoIr: (d: number) => void;
   aoIrPara: (i: number) => void;
+  /* no celular a descrição e a ficha técnica ficam recolhidas atrás de um botão */
+  detalhes: boolean;
+  aoDetalhes: () => void;
 }) {
   const qtd = useCarrinho();
   const cor = TINTA_ROTULO[cafe.cor];
@@ -443,7 +448,7 @@ function Gaveta({
         {perto && <VisorRotulo cafe={cafe} verso={virado} aoVirar={virar} aoFechar={() => setPerto(false)} />}
       </div>
 
-      <div className="min-w-0">
+      <div className="vt-compra min-w-0">
         <div className="ficha text-[12.5px] font-bold uppercase tracking-[0.16em]" style={{ color: cor }}>
           {cafe.tarja}
         </div>
@@ -462,9 +467,9 @@ function Gaveta({
             <li key={n}>{n}</li>
           ))}
         </ul>
-        <p className="mt-3 max-w-[48ch] text-[16px] leading-relaxed text-[#5c4635]">{cafe.descricao}</p>
+        <p className="vt-desc mt-3 max-w-[48ch] text-[16px] leading-relaxed text-[#5c4635]">{cafe.descricao}</p>
 
-        <div className="ficha mt-5 text-[12.5px] uppercase tracking-[0.14em]" style={{ color: cor }}>
+        <div className="vt-preco-titulo ficha mt-5 text-[12.5px] uppercase tracking-[0.14em]" style={{ color: cor }}>
           {esgotadoDeVez(cafe)
             ? "Sem estoque no momento"
             : descontoDe(cafe) > 0
@@ -481,7 +486,23 @@ function Gaveta({
           )}
         </div>
 
-        <FichaTecnica cafe={cafe} />
+        <button
+          type="button"
+          className="vt-mais-botao"
+          aria-expanded={detalhes}
+          aria-controls={`${cafe.id}-mais`}
+          onClick={aoDetalhes}
+          style={{ color: cor }}
+        >
+          {detalhes ? "Fechar" : "Sobre o café e ficha técnica"}
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <div id={`${cafe.id}-mais`} className="vt-mais" data-aberto={detalhes || undefined}>
+          <p className="vt-desc-cel mt-4 text-[16px] leading-relaxed text-[#5c4635]">{cafe.descricao}</p>
+          <FichaTecnica cafe={cafe} />
+        </div>
 
       </div>
     </div>
@@ -513,6 +534,8 @@ export default function Cafes() {
   const [escolhido, setEscolhido] = useState(() => Math.max(0, CAFES.findIndex((c) => c.id === "cafe-vo-juca")));
   /* de que lado o café novo entra: 1 pela direita, -1 pela esquerda, 0 só aparece */
   const [lado, setLado] = useState(0);
+  /* aberto ou fechado, vale para todos os cafés enquanto a pessoa folheia */
+  const [detalhes, setDetalhes] = useState(false);
   const estante = useRef<HTMLDivElement>(null);
   const [marcado, setMarcado] = useState(false);
   const [mexidas, setMexidas] = useState<number[]>(() => CAFES.map(() => 0));
@@ -651,6 +674,8 @@ export default function Cafes() {
             indice={escolhido}
             aoIr={ir}
             aoIrPara={irPara}
+            detalhes={detalhes}
+            aoDetalhes={() => setDetalhes((d) => !d)}
           />
         </div>
       </div>

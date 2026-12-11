@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { abrirFora } from "@/navegador";
 import { createPortal } from "react-dom";
 import type { MouseEvent, ReactNode } from "react";
 import { zap } from "@/dados";
@@ -55,11 +56,7 @@ export function usePerguntaEntrega(resumo: Resumo): {
     semMotoboy = true;
     ref.current?.close();
     registrarPedido(resumo);
-    window.open(
-      zap(resumo.mensagem.replace(LINHA_SEM_CEP, "Entrega: sem motoboy, combino na conversa")),
-      "_blank",
-      "noopener,noreferrer"
-    );
+    abrirFora(zap(resumo.mensagem.replace(LINHA_SEM_CEP, "Entrega: sem motoboy, combino na conversa")));
   };
 
   /* no corpo da página, e não dentro de quem chama: a barra de baixo tem

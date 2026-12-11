@@ -32,7 +32,7 @@ export default function Origem() {
           { n: "9", r: "talhões em produção" },
           { n: "5", r: "etapas dentro do sítio" },
         ].map((d) => (
-          <div key={d.r} className="border-t-2 border-[#3a271b] pt-4">
+          <div key={d.r} className="border-t-2 border-[#3a271b] pt-4 text-center">
             <dt
               className="num text-[clamp(30px,3.8vw,44px)] leading-none text-[#8c3a20]"
               style={{
