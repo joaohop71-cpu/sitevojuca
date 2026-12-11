@@ -172,24 +172,12 @@
   .bolso-prendedor {
     position: absolute;
     z-index: 2;
-    top: -34px;
+    top: -40px;
     left: 50%;
-    width: 12px;
-    height: 48px;
-    transform: translateX(-50%) rotate(-2deg);
-    border-radius: 2px 2px 3px 3px;
-    background: linear-gradient(90deg, #b88a55 0 46%, #8a6237 46% 54%, #c99a62 54% 100%);
-    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.35);
-  }
-  .bolso-prendedor::after {
-    content: "";
-    position: absolute;
-    top: 15px;
-    left: -2px;
-    right: -2px;
-    height: 5px;
-    border-radius: 2px;
-    background: linear-gradient(#e6e1d6, #8f8a80);
+    width: 20px;
+    height: auto;
+    overflow: visible;
+    transform: translateX(-50%) rotate(-3deg);
   }
   /* a etiqueta de papel embaixo de cada saquinho */
   .bolso-etq {
