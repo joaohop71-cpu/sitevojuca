@@ -129,11 +129,16 @@
     transform-origin: 50% -26px;
     animation: bolso-balanco 7s ease-in-out infinite;
   }
-  .bolso-pendurado img {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 16px 14px rgba(10, 8, 4, 0.45));
+  /* a sombra é um retângulo escondido atrás do saquinho, e não um
+     drop-shadow: filtro em peça que balança, às vezes, sai cortado numa
+     linha reta embaixo */
+  .bolso-pendurado img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+  .bolso-pendurado::before {
+    content: "";
+    position: absolute;
+    inset: 4% 5% 3%;
+    border-radius: 16px;
+    box-shadow: 0 18px 26px -6px rgba(10, 8, 4, 0.55);
   }
   .bolso:hover .bolso-pendurado { animation: bolso-balanco-forte 1.6s ease-in-out; }
   /* o prendedor de madeira, mordendo o barbante e a boca do saquinho */
