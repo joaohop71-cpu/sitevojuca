@@ -13,6 +13,28 @@ import Entrega from "./Entrega";
  * e pedir. A escolha voltou para o rótulo; aqui ficou o que só cabia aqui, que
  * é a conta e o envio.
  */
+/** o selo do Pix desenhado: o losango de quatro peças e o nome em traço fino,
+    com o pingo do i em losango, como na marca */
+function SeloPix() {
+  return (
+    <svg viewBox="0 0 104 44" width="98" height="41" role="img" aria-label="Aceitamos Pix">
+      <g transform="translate(22 22) rotate(45)" fill="#32bcad">
+        <rect x="-12.6" y="-12.6" width="11.6" height="11.6" rx="3" />
+        <rect x="1" y="-12.6" width="11.6" height="11.6" rx="3" />
+        <rect x="-12.6" y="1" width="11.6" height="11.6" rx="3" />
+        <rect x="1" y="1" width="11.6" height="11.6" rx="3" />
+      </g>
+      <g fill="none" stroke="#6d6e71" strokeWidth="2.8" strokeLinecap="round">
+        <path d="M51 15v25" />
+        <circle cx="59" cy="22.5" r="7.5" />
+        <path d="M75 16v14" />
+        <path d="M84 15l15 15M99 15 84 30" />
+      </g>
+      <rect x="73.2" y="6.8" width="3.6" height="3.6" rx="0.6" fill="#32bcad" transform="rotate(45 75 8.6)" />
+    </svg>
+  );
+}
+
 export default function Precos() {
   const resumo = useResumo();
   const { qtd, itens, pacotes, quilos, subtotal, desconto, total, entrega, frete, mensagem } = resumo;
@@ -159,19 +181,20 @@ export default function Precos() {
               Para revenda e volume maior, o preço muda; pergunte.
             </p>
 
-            {/* A cripto já estava escrita na linha de cima, no meio das outras
-                formas de pagamento, e ali ninguém repara. Aqui ela vira o selo
-                que quem paga em bitcoin reconhece de longe, o mesmo das lojas
-                que aceitam Lightning, com o fundo tirado para assentar no papel. */}
-            <img
-              src="/selo-bitcoin-lightning.png"
-              alt="Aceitamos bitcoin, também pela Lightning"
-              width={560}
-              height={141}
-              loading="lazy"
-              decoding="async"
-              className="mt-5 block h-auto w-[210px] sm:w-[230px]"
-            />
+            {/* As duas formas de pagar que se reconhecem pelo selo: o Pix e o
+                bitcoin (também pela Lightning), lado a lado, na mesma altura. */}
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+              <SeloPix />
+              <img
+                src="/selo-bitcoin-lightning.png"
+                alt="Aceitamos bitcoin, também pela Lightning"
+                width={560}
+                height={141}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-[150px]"
+              />
+            </div>
           </div>
         </div>
 

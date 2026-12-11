@@ -469,23 +469,6 @@ function Gaveta({
         </ul>
         <p className="vt-desc mt-3 max-w-[48ch] text-[16px] leading-relaxed text-[#5c4635]">{cafe.descricao}</p>
 
-        <div className="vt-preco-titulo ficha mt-5 text-[12.5px] uppercase tracking-[0.14em]" style={{ color: cor }}>
-          {esgotadoDeVez(cafe)
-            ? "Sem estoque no momento"
-            : descontoDe(cafe) > 0
-            ? `${rotuloDesconto(descontoDe(cafe))} · ${PROMO.prazo}`
-            : "Preço de tabela"}
-        </div>
-        <div className="mt-2 grid gap-3">
-          {cafe.preco.grao === null && cafe.preco.moido === null ? (
-            <p className="ficha text-[15px] text-[#6b4526]">Lote novo, preço sendo fechado. Pergunte no WhatsApp.</p>
-          ) : (
-            MOAGENS.filter((m) => cafe.preco[m] !== null).map((m) => (
-              <LinhaPreco key={m} cafe={cafe} m={m} qtd={qtd[`${cafe.id}-${m}`] ?? 0} />
-            ))
-          )}
-        </div>
-
         <button
           type="button"
           className="vt-mais-botao"
@@ -502,6 +485,23 @@ function Gaveta({
         <div id={`${cafe.id}-mais`} className="vt-mais" data-aberto={detalhes || undefined}>
           <p className="vt-desc-cel mt-4 text-[16px] leading-relaxed text-[#5c4635]">{cafe.descricao}</p>
           <FichaTecnica cafe={cafe} />
+        </div>
+
+        <div className="vt-preco-titulo ficha mt-5 text-[12.5px] uppercase tracking-[0.14em]" style={{ color: cor }}>
+          {esgotadoDeVez(cafe)
+            ? "Sem estoque no momento"
+            : descontoDe(cafe) > 0
+            ? `${rotuloDesconto(descontoDe(cafe))} · ${PROMO.prazo}`
+            : "Preço de tabela"}
+        </div>
+        <div className="mt-2 grid gap-3">
+          {cafe.preco.grao === null && cafe.preco.moido === null ? (
+            <p className="ficha text-[15px] text-[#6b4526]">Lote novo, preço sendo fechado. Pergunte no WhatsApp.</p>
+          ) : (
+            MOAGENS.filter((m) => cafe.preco[m] !== null).map((m) => (
+              <LinhaPreco key={m} cafe={cafe} m={m} qtd={qtd[`${cafe.id}-${m}`] ?? 0} />
+            ))
+          )}
         </div>
 
       </div>
