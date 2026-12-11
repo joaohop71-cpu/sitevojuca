@@ -1,5 +1,6 @@
 import { PROMO, centavos } from "@/dados";
 import type { Linha } from "@/carrinho";
+import { origemDoPedido } from "@/origem";
 
 /**
  * O registro do pedido na planilha.
@@ -55,7 +56,7 @@ export function registrarPedido(r: Resumo) {
     senha: SENHA ?? "",
     codigo: r.codigo,
     quando: new Date().toISOString(),
-    origem: "site",
+    origem: origemDoPedido(),
     promo: PROMO.pct,
     subtotal: centavos(r.subtotal),
     desconto: centavos(r.desconto),
