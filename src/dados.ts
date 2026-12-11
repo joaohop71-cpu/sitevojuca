@@ -422,18 +422,58 @@ export function porQuilo(preco: number, gramas: number) {
 }
 
 /**
- * O Vô Juca de bolso: a porção de 20 g, torrado e moído, no saquinho de
- * papel. O preço ainda não foi definido; enquanto for null, o site mostra
- * "preço em breve" e o botão só abre a conversa no WhatsApp.
+ * O Vô Juca de bolso: amostras de 20 g, uma de cada linha, no saquinho de
+ * papel. É café de porção individual, não é drip: não vem filtro. Os preços
+ * são do saquinho; não entram na promoção dos Heranças.
  */
+export type Saquinho = {
+  id: string;
+  nome: string;
+  moagem: Moagem;
+  preco: number;
+  frase: string;
+  /* a tinta do saquinho, para o nome e o contador */
+  cor: string;
+  imagem: string;
+  /* o item na aba Produtos da planilha */
+  planilha: string;
+};
+
 export const BOLSO = {
   nome: "Vô Juca de bolso",
   gramas: 20,
-  formato: "Torrado e moído",
   /* 20 g na proporção de coado (1 g para 15 ml) dá uns 300 ml */
-  rende: "um coado de umas duas xícaras",
-  preco: null as number | null,
-  imagem: "/vitrine/bolso_vojuca.webp",
-  mensagem:
-    "Olá! Quero saber do Vô Juca de bolso, a porção de 20 g. Quais cafés vêm nessa versão e qual o preço?",
+  rende: "umas duas xícaras de coado",
+  saquinhos: [
+    {
+      id: "bolso-minas-santa",
+      nome: "Minas Santa",
+      moagem: "moido",
+      preco: 3.4,
+      frase: "Para o dia a dia, sem abrir mão da qualidade",
+      cor: "#3a2a20",
+      imagem: "/vitrine/bolso_minassanta.webp",
+      planilha: "Amostra Minas Santa 20 g",
+    },
+    {
+      id: "bolso-vo-juca",
+      nome: "Vô Juca",
+      moagem: "moido",
+      preco: 3.9,
+      frase: "Para os momentos que pedem algo a mais",
+      cor: "#55702c",
+      imagem: "/vitrine/bolso_vojuca.webp",
+      planilha: "Amostra Vô Juca 20 g",
+    },
+    {
+      id: "bolso-reserva-998",
+      nome: "Reserva 998",
+      moagem: "grao",
+      preco: 5.9,
+      frase: "Para pessoas e momentos especiais",
+      cor: "#8a5a2e",
+      imagem: "/vitrine/bolso_reserva998.webp",
+      planilha: "Amostra Reserva 998 20 g",
+    },
+  ] as Saquinho[],
 };

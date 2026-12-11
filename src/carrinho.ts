@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { CAFES, PROMO, TINTA_ROTULO, brl, centavos, descontoDe, estaEsgotado } from "@/dados";
+import { BOLSO, CAFES, PROMO, TINTA_ROTULO, brl, centavos, descontoDe, estaEsgotado } from "@/dados";
 import type { Moagem } from "@/dados";
 import { cepComTraco, ondeFica, useEntrega } from "@/frete";
 
@@ -54,7 +54,21 @@ export const LINHAS: Linha[] = CAFES.flatMap((c) => {
       esgotado: estaEsgotado(c, "moido"),
     });
   return out;
-});
+}).concat(
+  /* os saquinhos de 20 g entram no mesmo carrinho, depois dos pacotes */
+  BOLSO.saquinhos.map((s) => ({
+    chave: s.id,
+    id: s.id,
+    nome: `${s.nome} de bolso`,
+    moagem: s.moagem,
+    preco: s.preco,
+    gramas: BOLSO.gramas,
+    item: `${s.planilha} · ${s.moagem === "grao" ? "Grão" : "Moído"}`,
+    cor: s.cor,
+    pct: 0,
+    esgotado: false,
+  }))
+);
 
 export const linhasDo = (id: string) => LINHAS.filter((l) => l.id === id);
 
