@@ -6,6 +6,7 @@ import { ajustar, useCarrinho } from "@/carrinho";
 import { Contador, Faixa, Rubrica, Visor } from "./base";
 import { explicaFicha } from "@/ficha";
 import { voarAtePedido } from "@/voo";
+import Bolso from "./Bolso";
 
 /**
  * Os cafés numa prateleira de empório.
@@ -654,6 +655,8 @@ export default function Cafes() {
         </div>
       </div>
 
+      {/* ————— a porção de 20 g, pendurada no varal ————— */}
+      <Bolso />
     </Faixa>
   );
 }

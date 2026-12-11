@@ -420,3 +420,20 @@ export function porQuilo(preco: number, gramas: number) {
     currency: "BRL",
   });
 }
+
+/**
+ * O Vô Juca de bolso: a porção de 20 g, torrado e moído, no saquinho de
+ * papel. O preço ainda não foi definido; enquanto for null, o site mostra
+ * "preço em breve" e o botão só abre a conversa no WhatsApp.
+ */
+export const BOLSO = {
+  nome: "Vô Juca de bolso",
+  gramas: 20,
+  formato: "Torrado e moído",
+  /* 20 g na proporção de coado (1 g para 15 ml) dá uns 300 ml */
+  rende: "um coado de umas duas xícaras",
+  preco: null as number | null,
+  imagem: "/vitrine/bolso_vojuca.webp",
+  mensagem:
+    "Olá! Quero saber do Vô Juca de bolso, a porção de 20 g. Quais cafés vêm nessa versão e qual o preço?",
+};

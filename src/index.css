@@ -100,6 +100,94 @@
 }
 
 @layer components {
+  /* ————— Vô Juca de bolso: o saquinho de 20 g preso num varal ————— */
+  .bolso {
+    position: relative;
+    display: grid;
+    gap: 26px;
+    margin-top: 64px;
+    padding: 58px 22px 30px;
+    background: #2f3923;
+    color: #efe3cc;
+    box-shadow: inset 0 0 0 1px rgba(239, 227, 204, 0.08), 0 18px 34px -22px rgba(30, 18, 10, 0.6);
+  }
+  /* o barbante: torcido, de ponta a ponta */
+  .bolso-varal {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: repeating-linear-gradient(115deg, #d8bf93 0 4px, #a8875a 4px 6px);
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
+  }
+  .bolso-pendurado {
+    position: relative;
+    justify-self: center;
+    width: clamp(150px, 44vw, 200px);
+    margin: 0;
+    transform-origin: 50% -26px;
+    animation: bolso-balanco 7s ease-in-out infinite;
+  }
+  .bolso-pendurado img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 16px 14px rgba(10, 8, 4, 0.45));
+  }
+  .bolso:hover .bolso-pendurado { animation: bolso-balanco-forte 1.6s ease-in-out; }
+  /* o prendedor de madeira, mordendo o barbante e a boca do saquinho */
+  .bolso-prendedor {
+    position: absolute;
+    z-index: 2;
+    top: -38px;
+    left: 50%;
+    width: 13px;
+    height: 54px;
+    transform: translateX(-50%) rotate(-2deg);
+    border-radius: 2px 2px 3px 3px;
+    background: linear-gradient(90deg, #b88a55 0 46%, #8a6237 46% 54%, #c99a62 54% 100%);
+    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.35);
+  }
+  .bolso-prendedor::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: -2px;
+    right: -2px;
+    height: 5px;
+    border-radius: 2px;
+    background: linear-gradient(#e6e1d6, #8f8a80);
+  }
+  .bolso-texto { display: flex; flex-direction: column; align-items: flex-start; }
+  .bolso-sobre { font: 700 12.5px "Courier Prime", monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #c3cf98; }
+  .bolso-titulo { margin-top: 8px; font: 600 clamp(36px, 5.4vw, 56px)/0.98 Fraunces, Georgia, serif; font-variation-settings: "SOFT" 30, "WONK" 1, "opsz" 72; color: #f4ead6; }
+  .bolso-titulo em { font-style: italic; font-weight: 500; color: #c3cf98; }
+  .bolso-pergunta { margin-top: 14px; font: italic 500 clamp(19px, 2.2vw, 22px)/1.3 Fraunces, Georgia, serif; color: #f4ead6; text-wrap: balance; }
+  .bolso-corpo { margin-top: 10px; max-width: 46ch; font-size: 16.5px; line-height: 1.6; color: rgba(239, 227, 204, 0.8); }
+  .bolso-fichas { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed rgba(239, 227, 204, 0.28); }
+  .bolso-fichas li { display: flex; flex-direction: column; font: 12px/1.3 "Courier Prime", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(239, 227, 204, 0.65); }
+  .bolso-fichas b { font: 600 22px/1.15 Fraunces, Georgia, serif; letter-spacing: 0; text-transform: none; color: #f4ead6; }
+  .bolso-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 26px; }
+  .bolso-preco { font: 600 30px/1 Fraunces, Georgia, serif; color: #f4ead6; }
+  /* sem preço ainda: um carimbo laranja, torto, como quem marca à mão */
+  .bolso-breve {
+    padding: 6px 10px 5px;
+    border: 1.5px solid #e3a466;
+    font: 700 13px "Courier Prime", monospace;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #e3a466;
+    transform: rotate(-3deg);
+  }
+  @media (min-width: 768px) {
+    .bolso { grid-template-columns: minmax(190px, 260px) 1fr; align-items: center; gap: 44px; padding: 62px 56px 44px 44px; }
+    .bolso-pendurado { width: 100%; align-self: start; }
+  }
+  @keyframes bolso-balanco { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+  @keyframes bolso-balanco-forte { 0% { transform: rotate(0); } 20% { transform: rotate(4deg); } 45% { transform: rotate(-3deg); } 70% { transform: rotate(1.5deg); } 100% { transform: rotate(0); } }
+  @media (prefers-reduced-motion: reduce) { .bolso-pendurado, .bolso:hover .bolso-pendurado { animation: none; } }
+
   .eyebrow {
     font-family: "Courier Prime", monospace;
     font-size: 15px;
